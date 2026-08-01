@@ -1,0 +1,46 @@
+name: TimeIsMoney
+options:
+  bundleIdPrefix: com.example.timeismoney # TODO: Bundle ID確定後に変更
+  deploymentTarget:
+    iOS: "18.0"
+packages:
+  TimeIsMoneyCore:
+    path: Packages/TimeIsMoneyCore
+targets:
+  TimeIsMoney:
+    type: application
+    platform: iOS
+    sources:
+      - path: TimeIsMoney
+    dependencies:
+      - package: TimeIsMoneyCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.timeismoney
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_VERSION: "5.10"
+        DEVELOPMENT_ASSET_PATHS: ""
+  TimeIsMoneyTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: TimeIsMoneyTests
+    dependencies:
+      - target: TimeIsMoney
+  TimeIsMoneyUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: TimeIsMoneyUITests
+    dependencies:
+      - target: TimeIsMoney
+schemes:
+  TimeIsMoney:
+    build:
+      targets:
+        TimeIsMoney: all
+    test:
+      targets:
+        - TimeIsMoneyTests
+    run:
+      config: Debug

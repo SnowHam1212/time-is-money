@@ -2,8 +2,8 @@
  
 時間を資産として扱う時間管理アプリ。iOS を第一プラットフォームとする。
  
-> **Status:** 開発開始前 / MVP設計中
-> 現時点でコードは存在しない。この README は参加者が全体像を把握するためのもの。
+> **Status:** MVP設計中 / 初期プロジェクト構成のみ
+> ビジネスロジックはまだ実装されていない。ディレクトリ構成とその理由は [ARCHITECTURE.md](./ARCHITECTURE.md) を参照。
  
 ---
  
@@ -60,18 +60,28 @@ TimeIsMoney は、**時間の使い道を「支出明細」として記録・可
 - **iPhone 実機** — 後述の理由によりシミュレータだけでは開発が成立しない
 - **Apple Developer Program アカウント** — 実機で7日以上動かすため、および Always 権限 / HealthKit の使用に必要
 ### セットアップ
- 
+
+`.xcodeproj` はリポジトリにコミットせず、[XcodeGen](https://github.com/yonaskolb/XcodeGen) で
+`project.yml` から生成する運用にしている（バイナリに近い形式でdiffが取れないため）。
+
 ```bash
-git clone <REPO_URL>   # TODO: 確定後に記入
-cd TimeIsMoney
+git clone https://github.com/snowham1212/time-is-money.git
+cd time-is-money
+
+# 初回のみ（Homebrew）
+brew install xcodegen
+
+xcodegen generate
 open TimeIsMoney.xcodeproj
 ```
- 
-依存パッケージは Swift Package Manager で管理する。Xcode がプロジェクトを開いた時点で自動解決する。
- 
+
+依存パッケージ（`Packages/TimeIsMoneyCore`）は Swift Package Manager で管理する。Xcode がプロジェクトを開いた時点で自動解決する。
+
 署名は **Automatically manage signing** を使う。各自の Apple ID で Personal Team を選択すれば実機ビルドできる。
- 
-> Bundle ID / Team ID / CloudKit コンテナ名は確定後にここへ追記する。
+
+`project.yml` を変更した場合は再度 `xcodegen generate` を実行すること。
+
+> Bundle ID / Team ID / CloudKit コンテナ名は仮値（`com.example.timeismoney`）を `project.yml` に置いている。確定後に差し替える。
  
 ### 実機が必須である理由
  
@@ -181,10 +191,9 @@ iOS では他アプリの利用状況を自由に読み出せない。「自宅�
  
 | 文書 | 内容 |
 |---|---|
-| 企画メモ（1〜15章） | コンセプト、基本方針、差別化、UX設計、シグナル、外部連携、時給設計 |
-| 技術スタック（16章） | 技術選定と判断根拠 |
- 
-> TODO: リポジトリ内のパスが確定したらリンクを張る。
+| [ARCHITECTURE.md](./ARCHITECTURE.md) | ディレクトリ構成・モジュール境界とその理由 |
+| 企画メモ（1〜15章） | コンセプト、基本方針、差別化、UX設計、シグナル、外部連携、時給設計。[`docs/planning-memo/`](./docs/planning-memo) に追加予定 |
+| [技術スタック（16章）](./docs/tech-stack.md) | 技術選定と判断根拠 |
  
 ---
  
