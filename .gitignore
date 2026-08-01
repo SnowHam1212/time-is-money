@@ -1,0 +1,32 @@
+# Xcode
+# .xcodeproj は project.yml から `xcodegen generate` で生成する運用のためコミットしない
+*.xcodeproj/
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+DerivedData/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Packages/*/.build/
+Packages/*/.swiftpm/
+
+# CocoaPods / Carthage (未使用の想定だが混入対策)
+Pods/
+Carthage/Build/
+
+# macOS
+.DS_Store
+
+# 秘密情報
+*.p8
+*.mobileprovision
+*.cer
+*.p12
